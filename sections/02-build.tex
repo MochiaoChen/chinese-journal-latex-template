@@ -1,0 +1,26 @@
+\section{在本地或 Overleaf 编译}
+
+\subsection{本地编译}
+
+安装包含 XeLaTeX 和中文宏包的 TeX 发行版后，将 ZIP 解压。打开终端，进入 \verb|main.tex| 所在的目录，运行：
+
+\begin{verbatim}
+latexmk main.tex
+\end{verbatim}
+
+项目附带的 \verb|latexmkrc| 已指定 XeLaTeX。目录中如果已经有同名 PDF，成功编译后会覆盖它。在编辑器中使用 LaTeX 插件时，也可把构建命令设成上面这一行。若无需 \verb|latexmk|，直接运行下面两遍：
+
+\begin{verbatim}
+xelatex main.tex
+xelatex main.tex
+\end{verbatim}
+
+第一遍排正文并记录各个标签所在的页码，第二遍把记录写回交叉引用和脚注。增加引文、改变分页之后，如果日志仍提示引用有变化，再编译一遍。已经安装 Tectonic 时，也可运行 \verb|tectonic main.tex|，它会按需要重复编译。本项目不依赖独立的 BibTeX 或 Biber 步骤。
+
+\subsection{在 Overleaf 中编译}
+
+上传整个工程，保留目录结构。在项目设置中把主文档设为 \verb|main.tex|，编译器设为 XeLaTeX，然后重新编译。Overleaf 上通常没有本机 Word 和 macOS 的字体，模板会使用 Fandol 对应字体。把同一篇文章放到两个环境编译时，字形和换行可能不同。最终交稿尽量使用同一个环境生成，避免定稿后页码发生变化。\footnote{字体回退取决于文件和字体是否存在。模板会逐项检测字体，不要求所有字体同时安装。}
+
+\subsection{遇到报错先看哪里}
+
+先找到日志中的第一条真正错误，查看它所在的文件和行号。若提示找不到文件，检查 \verb|\input| 的相对路径和文件名大小写。若提示某个命令未定义，查看是否拼错命令。若错误位置落在一段的末尾，往往是这段之前少了一个右花括号，可以从最近改动的命令开始检查。修正首个错误后再编译，后续错误有时会一起消失。

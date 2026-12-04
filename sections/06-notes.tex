@@ -1,0 +1,22 @@
+\section{脚注、文献和引文}
+
+\subsection{脚注怎么写}
+
+将 \verb|\footnote{说明内容}| 放在需要解释的位置附近。正文会显示上标，页底会显示对应内容。模板会让每页从 \JournalCircledNumber{1} 重新编号。例如，这一句后面有第一条脚注。\footnote{这是本页第一条脚注，正文与页底都应显示 \JournalCircledNumber{1}。} 接着再插入一条，就得到 \JournalCircledNumber{2}。\footnote{这是本页第二条脚注。下一页如果有脚注，会从 \JournalCircledNumber{1} 重新开始。}
+
+脚注适合简短的补充说明，也可以按照目标期刊要求写出处。太长的分析更适合放在正文或附录，否则脚注区会占用大量版面。不要手工键入带圈数字代替脚注命令。手动标记无法与页底说明关联，重排后也不会自动更新。题名处的项目说明使用星号，由题名命令单独处理。
+
+\subsection{参考文献和正文引用}
+
+示例用 \verb|thebibliography| 保存文献，每条文献用一个 \verb|\bibitem| 声明。花括号内是稳定的引用键，可以用作者加年份，也可以用一个简短名称。正文写 \verb|\cite{lamport}|，就能引用对应的条目\cite{lamport}。这套写法适用于篇幅适中、文献数量不多的稿件。采用院系或期刊指定的参考文献样式时，按对应要求填写作者、书名、年份及页码。
+
+\begin{verbatim}
+% 正文
+相关用法可见文献\cite{lamport}。
+
+% references/references.tex
+\bibitem{lamport}
+Lamport, L. LaTeX: A Document Preparation System.
+\end{verbatim}
+
+交稿前逐条检查作者姓名和出版信息，确认正文每一个引用都对应正确来源。若一条文献出现在参考文献表中却从未被正文引用，按期刊要求决定是否保留。需要为直接引语注明页码时，可以将页码写进脚注，或使用 \verb|\cite[第 12 页]{lamport}|。具体写法以目标期刊示例为准。

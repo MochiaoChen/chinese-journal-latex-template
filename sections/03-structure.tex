@@ -1,0 +1,28 @@
+\section{项目结构和需要修改的文件}
+
+\subsection{内容放在哪里}
+
+入口文件 \verb|main.tex| 决定正文的排列顺序。每个 \verb|\input| 读入一个文件。把本文替换成自己的论文时，可以保留一份入口，删除不需要的输入行，再按论文结构添加文件。比如一篇常见的实证论文，可以设置引言、文献回顾、研究设计、结果和结论五份正文文件。
+
+\begin{verbatim}
+main.tex
+journal-layout.sty
+frontmatter/
+  chinese.tex
+  english.tex
+sections/
+  01-start.tex
+  ...
+references/
+  references.tex
+README.md
+latexmkrc
+\end{verbatim}
+
+中文题名区由 \verb|\JournalTitle| 生成，三个参数依次是标题、作者和项目说明。第三个参数写成空花括号，就会隐藏星号和项目说明。\verb|\JournalAbstract| 也有三个参数，分别填写内容提要、关键词和作者简介。中文刊头用 \verb|\JournalHeader| 设置，两个参数用于不同页的刊眉。若投稿系统不需要刊眉，可把两个参数都留空。
+
+\subsection{版式集中在哪}
+
+\verb|journal-layout.sty| 集中定义纸张大小、版芯、题名区、摘要横线、页码、字体与脚注。一般写作只改内容文件。如果期刊另有规定，例如要求正文用某个字号，优先在样式文件里改一处。逐段手工改变字号或插入空行，会让后续维护更难，也容易在修改正文后出现意外留白。
+
+对于合写的论文，可以让每位作者负责不同章节，再由一人统一修改版式。提交源码时不要只交 \verb|main.tex|，它依赖样式和章节文件。若文章还使用图片或外置数据表，这些文件也应和项目一并提交。

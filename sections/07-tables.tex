@@ -1,0 +1,41 @@
+\section{表格用三线表}
+
+表格优先突出可比较的数字。项目用 \verb|booktabs| 画顶线、表头下的中线和底线。分组通过字号、对齐和留白表达，数字列统一小数位，计量单位放在列名。表~\ref{tab:sample} 以一组教学用数据展示做法。表内数值仅供排版演示。
+
+\begin{table}[htbp]
+  \centering
+  \caption{三组样本的完成时长}
+  \label{tab:sample}
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \setlength{\tabcolsep}{1em}
+  \begin{tabularx}{0.89\linewidth}{@{}Xrrr@{}}
+    \toprule
+    样本组 & 观测数 & 中位数（分钟） & 四分位距（分钟） \\
+    \midrule
+    A 组 & 48 & 8.4 & 3.1 \\
+    B 组 & 52 & 7.6 & 2.8 \\
+    C 组 & 50 & 6.9 & 2.6 \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip
+  \begin{minipage}{0.89\linewidth}
+    \footnotesize 注：四分位距为第 75 百分位数与第 25 百分位数之差。
+  \end{minipage}
+\end{table}
+
+\subsection{怎么改成自己的表}
+
+修改列的数量时，同步改列格式和每行的分隔符。示例用一个 \verb|X| 列吸收剩余宽度，用三个 \verb|r| 列对齐数值。数值列混用不同小数位时，可以先在数据源中统一显示格式。文字较长的列适合用 \verb|X|，这样内容会在列宽内换行。
+
+\begin{verbatim}
+\begin{tabularx}{0.89\linewidth}{@{}Xrr@{}}
+  \toprule
+  指标 & 第一组 & 第二组 \\
+  \midrule
+  完成数 & 48 & 52 \\
+  \bottomrule
+\end{tabularx}
+\end{verbatim}
+
+表题放在表上方，注释放在下方并与表线左边对齐。较宽的表，先缩短表头和删减重复单位；若仍放不下，可以拆成两张口径一致的表。检查时重点看列标题能否对应每一列，以及读者是否需要翻回正文才能理解计量单位。

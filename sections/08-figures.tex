@@ -1,0 +1,31 @@
+\section{插图、公式和附录}
+
+\subsection{插图和图注}
+
+先将图片放入项目的 \verb|figures/| 目录，并在入口的导言区加入 \verb|\usepackage{graphicx}|。在正文用 \verb|figure| 环境设置图的位置和图注。论文中的示意图或统计图可以优先导出为矢量 PDF，截图或照片则可用 PNG 或 JPEG。引用图片时尽量使用相对路径，避免把本机文件位置写进项目。
+
+\begin{verbatim}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/result.pdf}
+  \caption{分组结果}
+  \label{fig:result}
+\end{figure}
+\end{verbatim}
+
+其中 \verb|htbp| 允许 LaTeX 在附近、页顶、页底或专门的浮动页安放插图。图不一定紧挨源码中的位置。正文通过 \verb|\ref{fig:result}| 引用即可。图注要交代图中分组、样本或单位，长说明可以另写在图下。导出 PDF 后，以正常阅读比例检查坐标轴标签是否可读。
+
+\subsection{公式和符号}
+
+短公式用 \verb|$...$| 放在句中，例如 $x_i$ 表示第 $i$ 条观测。需要独占一行并编号时，可用 \verb|equation| 环境。下面的式~\ref{eq:mean} 给出样本均值写法：
+
+\begin{equation}
+  \bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i.
+  \label{eq:mean}
+\end{equation}
+
+通常在公式附近说明各符号的含义，特别是上下标、计量单位和指标取值范围。公式中的英文字母不要用中文输入法的全角字符。需要多行对齐时，可以添加 \verb|amsmath|，再使用 \verb|align| 等环境。
+
+\subsection{附录放什么}
+
+可重复的计算步骤、变量字典和较长的稳健性检验适合放在附录。附录文件也可像正文章节一样单独保存，再从入口文件最后读入。附录是否独立编号、是否和英文摘要或致谢相邻，应按照目标交稿要求设置。
